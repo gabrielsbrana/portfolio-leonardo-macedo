@@ -101,6 +101,10 @@ export function ContactSection({ lang }: ContactSectionProps) {
                 <span>Spotify</span>
                 <ArrowUpRight size={15} />
               </a>
+              <a href={SOCIAL_LINKS.soundcloudProfile} target="_blank" rel="noreferrer" className="social-tile">
+                <span>SoundCloud</span>
+                <ArrowUpRight size={15} />
+              </a>
               <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noreferrer" className="social-tile">
                 <span>LinkedIn</span>
                 <ArrowUpRight size={15} />

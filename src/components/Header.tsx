@@ -29,9 +29,9 @@ export function Header({ lang, onToggleLang, signalMode, onChangeSignal }: Heade
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a href="#top" className="brand-mark" aria-label="Leonardo Macêdo — Leon, the Wizard">
+        <a href="#top" className="brand-mark" aria-label="Leonardo Macêdo — @leon.thewizard">
           <span className="brand-dot" aria-hidden="true" />
-          <span>LEON.WIZARD</span>
+          <span>@leon.thewizard</span>
         </a>
 
         <nav className="main-nav" aria-label={lang === 'pt' ? 'Navegação principal' : 'Main navigation'}>

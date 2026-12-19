@@ -10,7 +10,13 @@ import {
   Zap,
   Volume2,
 } from 'lucide-react';
-import { GLITCH_PRESETS, SOCIAL_LINKS, TRACKS, type Lang } from '../data/portfolioData';
+import {
+  GLITCH_PRESETS,
+  MIXTAPE_TRACKLIST,
+  SOCIAL_LINKS,
+  TRACKS,
+  type Lang,
+} from '../data/portfolioData';
 
 interface GlitchAndSoundProps {
   lang: Lang;
@@ -624,6 +630,53 @@ export function GlitchAndSoundSection({ lang }: GlitchAndSoundProps) {
                 ? 'Homenagem à pesquisa em síntese analógica e digital (Platô Studio · Ableton Live).'
                 : 'A live Web Audio tribute to his analog & digital synthesis research (Platô Studio · Ableton Live).'}
             </p>
+          </div>
+        </div>
+
+        {/* SoundCloud Mixtape Embed */}
+        <div className="soundcloud-panel reveal">
+          <div className="sound-panel-header">
+            <div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--sky-cyan)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.25rem' }}>
+                SOUNDCLOUD · SET / MIXTAPE
+              </div>
+              <h3>Leon, the Wizard — Magic Tricks Mixtape vol.1</h3>
+            </div>
+            <a
+              href={SOCIAL_LINKS.soundcloud}
+              target="_blank"
+              rel="noreferrer"
+              className="night-btn accent"
+            >
+              <span>SoundCloud</span>
+              <ExternalLink size={13} />
+            </a>
+          </div>
+
+          <div className="soundcloud-grid">
+            <div className="soundcloud-embed-wrap">
+              <iframe
+                title="SoundCloud — Leon, the Wizard - Magic Tricks Mixtape vol.1"
+                width="100%"
+                height="340"
+                scrolling="no"
+                frameBorder="no"
+                allow="autoplay; encrypted-media"
+                loading="lazy"
+                src={SOCIAL_LINKS.soundcloudEmbed}
+              />
+            </div>
+
+            <div className="tracklist-box">
+              <div className="tracklist-title">
+                {lang === 'pt' ? 'Tracklist (12 faixas)' : 'Tracklist (12 tracks)'}
+              </div>
+              <ol className="mixtape-list">
+                {MIXTAPE_TRACKLIST.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </div>

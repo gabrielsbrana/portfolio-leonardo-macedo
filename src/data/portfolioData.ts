@@ -44,6 +44,10 @@ export interface TimelineItem {
 export const SOCIAL_LINKS = {
   spotify: 'https://open.spotify.com/intl-pt/artist/3K7PqLyQtGyMVrMeQ0CEWv?si=2tAWLcFGRAyJRWKGBCnPzw',
   spotifyEmbed: 'https://open.spotify.com/embed/artist/3K7PqLyQtGyMVrMeQ0CEWv?utm_source=generator&theme=0',
+  soundcloud: 'https://soundcloud.com/leonthewizzzard/leon-the-wizard-magic-tricks',
+  soundcloudProfile: 'https://soundcloud.com/leonthewizzzard',
+  soundcloudEmbed:
+    'https://w.soundcloud.com/player/?visual=true&url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F2453734848&show_artwork=true&color=%23f4ef2e',
   instagram: 'https://www.instagram.com/leon.thewizard/',
   instagramTrambolho: 'https://www.instagram.com/trambolho.rec/',
   instagramBoate: 'https://www.instagram.com/boatefantasma/',
@@ -52,6 +56,21 @@ export const SOCIAL_LINKS = {
   emailBusiness: 'leonardomacedobusiness@gmail.com',
   emailTrambolho: 'trambolho.rec.wizzard@gmail.com',
 };
+
+export const MIXTAPE_TRACKLIST = [
+  '1. Daft Punk — Giorgio by Moroder (Intro)',
+  '2. Leo Pol — This Must Be Illegal',
+  '3. Jesper Ryom — Deep Blues',
+  '4. COEO — Coast to Coast',
+  '5. Lawrence Guy — I Saw You for the First Time',
+  '6. Tell — Cool Bananas',
+  '7. Oliver Dollar & Jimi Jules — Pushing On',
+  '8. Monkey Safari — Safe',
+  '9. Phoenix — Love Like a Sunset (Fabrício Peçanha Remix)',
+  '10. CamelPhat — NYP2',
+  '11. Cassius — Feeling for You',
+  '12. Nicolas Jaar — What My Last Girl Put Me Through',
+];
 
 export const HERO_PERSONAS = [
   {
@@ -435,8 +454,8 @@ export const WORKS: WorkItem[] = [
       en: '@boatefantasma',
     },
     subtitle: {
-      pt: 'VJ, produtor e composição cênica/instalativa',
-      en: 'VJ, producer & scenic/installative composition',
+      pt: 'Produção / VJing — @boatefantasma',
+      en: 'Production / VJing — @boatefantasma',
     },
     role: {
       pt: 'Produção · Direção cênica · VJing',
@@ -446,11 +465,11 @@ export const WORKS: WorkItem[] = [
       pt: 'Festa/happening descrita como "invisible infinite" — criando paisagens sonoras para ambientes vazios. Atuação como produtor, VJ com TV CRT e iluminação ultravioleta, e composição cênica e instalativa do espaço.',
       en: 'Party/happening described as "invisible infinite" — creating soundscapes for empty environments. Producer, live VJ incorporating CRT television and UV lighting, and scenic/installative spatial composer.',
     },
-    tags: ['VJ', 'CRT TV', 'Cenografia', 'Happening'],
+    tags: ['Produção/VJing', 'CRT TV', 'Cenografia', 'Happening'],
     cover: '/assets/boate-fantasma-cenografia.webp',
     coverAlt: {
-      pt: 'Cabine de DJ e cenografia da festa Boate Fantasma iluminada em roxo UV e vermelho com TV de tubo CRT',
-      en: 'DJ booth and scenic installation at Boate Fantasma lit in UV purple and red with a CRT television',
+      pt: 'Produção e VJing na festa Boate Fantasma iluminada em roxo UV e vermelho com TV de tubo CRT',
+      en: 'Production and VJing at Boate Fantasma lit in UV purple and red with a CRT television',
     },
     coverAspect: 'landscape',
     featured: true,
@@ -458,13 +477,23 @@ export const WORKS: WorkItem[] = [
     gallery: [
       {
         src: '/assets/boate-fantasma-cenografia.webp',
-        alt: { pt: 'Composição cênica e instalativa com cabine Pioneer e TV CRT', en: 'Scenic and installative composition with Pioneer booth and CRT TV' },
-        caption: { pt: 'Composição cênica e instalativa para @boatefantasma — cabine Pioneer, TV de tubo e luz UV.', en: 'Scenic and installative composition for @boatefantasma — Pioneer booth, CRT TV and UV light.' },
+        alt: { pt: 'Produção/VJing Boate Fantasma com cabine Pioneer e TV CRT', en: 'Production/VJing Boate Fantasma with Pioneer booth and CRT TV' },
+        caption: { pt: 'Produção/VJing @boatefantasma — cabine Pioneer, TV de tubo e iluminação UV.', en: 'Production/VJing @boatefantasma — Pioneer booth, CRT TV and UV lighting.' },
+      },
+      {
+        src: '/assets/boate-fantasma-vjing-dark.webp',
+        alt: { pt: 'Sessão noturna de VJing com TV CRT na Boate Fantasma', en: 'Late-night VJing session with CRT TV at Boate Fantasma' },
+        caption: { pt: 'Produção/VJing Boate Fantasma — projeção em TV de tubo CRT.', en: 'Production/VJing Boate Fantasma — CRT television visuals.' },
       },
       {
         src: '/assets/boate-fantasma-equipe.webp',
-        alt: { pt: 'Leonardo Macêdo e equipe na cabine', en: 'Leonardo Macêdo and crew at the booth' },
-        caption: { pt: 'Bastidores com a equipe de produção e discotecagem.', en: 'Behind the scenes with production and DJ crew.' },
+        alt: { pt: 'Leonardo Macêdo e equipe na cabine @boatefantasma', en: 'Leonardo Macêdo and crew at the @boatefantasma booth' },
+        caption: { pt: '@boatefantasma — equipe de produção e discotecagem.', en: '@boatefantasma — production and DJ crew.' },
+      },
+      {
+        src: '/assets/crt-philco-leo-vjing.webp',
+        alt: { pt: 'Leonardo Macêdo exibido em TV de tubo Philco com cabo RCA', en: 'Leonardo Macêdo displayed on a Philco CRT TV via RCA cable' },
+        caption: { pt: 'Sinal ao vivo em TV de tubo Philco — pesquisa de vídeo analógico.', en: 'Live signal on a Philco CRT TV — analog video research.' },
       },
     ],
     externalLink: {
@@ -656,6 +685,102 @@ export const WORKS: WorkItem[] = [
       },
     ],
   },
+  {
+    id: 'video-feedback-crt',
+    index: '10',
+    category: 'visual',
+    year: '2024–2026',
+    location: 'Fortaleza-CE',
+    title: {
+      pt: 'Feedback Analógico & CRT',
+      en: 'Analog Video Feedback & CRT',
+    },
+    subtitle: {
+      pt: 'Experimentos de VJing, varredura e sinal em TV de tubo',
+      en: 'VJing experiments, scanlines & CRT signal loops',
+    },
+    role: {
+      pt: 'Videoart · VJing · Feedback analógico',
+      en: 'Videoart · VJing · Analog feedback',
+    },
+    description: {
+      pt: 'Série de registros de feedback analógico de vídeo e síntese visual capturados diretamente em monitores CRT e cabos RCA — investigando ondas cromáticas em ciano, magenta e azul elétrico.',
+      en: 'Series of analog video feedback loops and visual synthesis captured directly off CRT monitors and RCA cables — investigating chromatic waves in cyan, magenta, and electric blue.',
+    },
+    tags: ['Videoart', 'Feedback', 'CRT TV', 'VJing'],
+    cover: '/assets/video-feedback-magenta.webp',
+    coverAlt: {
+      pt: 'Experimento de video feedback analógico em tons de ciano, magenta e azul em tela CRT',
+      en: 'Analog video feedback experiment in cyan, magenta and blue on a CRT screen',
+    },
+    coverAspect: 'landscape',
+    tone: 'night',
+    gallery: [
+      {
+        src: '/assets/video-feedback-magenta.webp',
+        alt: { pt: 'Feedback analógico — ciano e magenta', en: 'Analog feedback — cyan and magenta' },
+        caption: { pt: 'Feedback analógico em tela CRT (ciano / magenta).', en: 'Analog feedback on CRT screen (cyan / magenta).' },
+      },
+      {
+        src: '/assets/video-feedback-blue.webp',
+        alt: { pt: 'Feedback analógico — azul elétrico', en: 'Analog feedback — electric blue' },
+        caption: { pt: 'Feedback analógico em azul elétrico e linhas de varredura.', en: 'Analog feedback in electric blue and scanlines.' },
+      },
+      {
+        src: '/assets/crt-philco-leo-vjing.webp',
+        alt: { pt: 'Leonardo Macêdo em transmissão RCA na TV Philco', en: 'Leonardo Macêdo live on a Philco CRT TV via RCA' },
+        caption: { pt: 'Sinal de câmera analógica direto na TV Philco.', en: 'Analog camera signal straight into a Philco CRT TV.' },
+      },
+    ],
+  },
+  {
+    id: 'triptico-penhasco',
+    index: '11',
+    category: 'visual',
+    year: '2025–2026',
+    location: 'Ceará',
+    title: {
+      pt: 'Tríptico — Silhueta, CMYK & Retícula',
+      en: 'Triptych — Silhouette, CMYK & Halftone',
+    },
+    subtitle: {
+      pt: 'Estudo serial em fotografia, separação cromática e bitmap dither',
+      en: 'Serial study in photography, chromatic split & bitmap dither',
+    },
+    role: {
+      pt: 'Fotografia · Arte digital · Glitch / Retícula',
+      en: 'Photography · Digital art · Glitch / Halftone',
+    },
+    description: {
+      pt: 'Tríptico que parte de uma fotografia original em silhueta sobre rochedo e se desdobra em separação cromática CMYK e retícula halftone em lavanda — traduzindo o processo de tradução da paisagem física em sinal digital.',
+      en: 'A triptych evolving from an original cliffside silhouette photograph into a CMYK chromatic split and a lavender halftone dither — translating physical landscape into digital signal.',
+    },
+    tags: ['Tríptico', 'CMYK', 'Halftone', 'Arte Digital'],
+    cover: '/assets/penhasco-silhueta-cmyk.webp',
+    coverAlt: {
+      pt: 'Silhueta sobre rochedo desdobrada em separação cromática ciano, magenta, amarelo e preto',
+      en: 'Cliff silhouette split into cyan, magenta, yellow and black chromatic layers',
+    },
+    coverAspect: 'portrait',
+    tone: 'lavender',
+    gallery: [
+      {
+        src: '/assets/penhasco-silhueta-cmyk.webp',
+        alt: { pt: 'Versão em separação cromática CMYK', en: 'CMYK chromatic separation version' },
+        caption: { pt: 'Estudo 02 — Separação cromática (amarelo, magenta, preto e ciano).', en: 'Study 02 — Chromatic separation (yellow, magenta, black and cyan).' },
+      },
+      {
+        src: '/assets/penhasco-silhueta-halftone.webp',
+        alt: { pt: 'Versão em retícula halftone lavanda', en: 'Lavender halftone dither version' },
+        caption: { pt: 'Estudo 03 — Retícula bitmap / halftone em lavanda.', en: 'Study 03 — Bitmap halftone dither in lavender.' },
+      },
+      {
+        src: '/assets/penhasco-silhueta-original.webp',
+        alt: { pt: 'Fotografia original da silhueta no rochedo', en: 'Original photograph of the silhouette on the cliff' },
+        caption: { pt: 'Estudo 01 — Registro fotográfico original.', en: 'Study 01 — Original photographic frame.' },
+      },
+    ],
+  },
 ];
 
 export const PRESS_QUOTES = [
@@ -702,6 +827,9 @@ export const TRACKS = [
 
 export const GLITCH_PRESETS = [
   { id: 'oil', label: { pt: 'Óleo 2023', en: 'Oil 2023' }, src: '/assets/oil-on-canvas-2023.webp' },
+  { id: 'fb-mag', label: { pt: 'Feedback CRT', en: 'CRT Feedback' }, src: '/assets/video-feedback-magenta.webp' },
+  { id: 'fb-blue', label: { pt: 'Feedback Azul', en: 'Blue Feedback' }, src: '/assets/video-feedback-blue.webp' },
+  { id: 'cliff-cmyk', label: { pt: 'Tríptico CMYK', en: 'CMYK Triptych' }, src: '/assets/penhasco-silhueta-cmyk.webp' },
   { id: 'blue', label: { pt: 'Estudo Azul', en: 'Blue Study' }, src: '/assets/pintura-oleo-azul-textura.webp' },
   { id: 'doggos', label: { pt: 'Doggos Dream', en: 'Doggos Dream' }, src: '/assets/doggos-dream-kinship-ny.webp' },
   { id: 'sea', label: { pt: 'Mar / Bio', en: 'Sea / Bio' }, src: '/assets/sea-horizon-bio.webp' },

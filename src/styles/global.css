@@ -1385,6 +1385,76 @@ body[data-signal='glitch'] .hero-rgb-layer {
   border-color: var(--seafoam);
 }
 
+.soundcloud-panel {
+  margin-top: 1.75rem;
+  background: var(--night-surface);
+  border: 1.5px solid rgba(169, 235, 255, 0.36);
+  box-shadow: 6px 6px 0 var(--acid-yellow);
+  padding: 1.45rem;
+}
+
+.soundcloud-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.soundcloud-embed-wrap {
+  border: 1px solid var(--night-border);
+  overflow: hidden;
+  background: #0c0b15;
+  min-height: 340px;
+}
+
+.soundcloud-embed-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+}
+
+.tracklist-box {
+  background: var(--night-surface-2);
+  border: 1px solid var(--night-border);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.tracklist-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--acid-yellow);
+  margin-bottom: 0.65rem;
+}
+
+.mixtape-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--night-ink);
+  line-height: 1.38;
+}
+
+.mixtape-list li {
+  border-bottom: 1px dashed rgba(169, 235, 255, 0.14);
+  padding-bottom: 0.32rem;
+}
+
+.mixtape-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
 /* =========================================
    OIL & PRESS ARCHIVE — SUNSET ROSE
    ========================================= */
@@ -1809,6 +1879,7 @@ body[data-signal='glitch'] .hero-rgb-layer {
   }
   .glitch-lab-grid,
   .sound-grid,
+  .soundcloud-grid,
   .bio-grid,
   .press-grid,
   .contact-grid,
